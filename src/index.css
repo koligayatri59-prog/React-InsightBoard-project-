@@ -1,13 +1,374 @@
-body {
-  margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+html {
+  font-size: 18px;
 }
 
-code {
-  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
-    monospace;
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* ===== BODY ===== */
+body {
+  font-family: Arial, sans-serif;
+  min-height: 100vh;
+  transition: 0.3s;
+}
+
+/* ===== THEMES ===== */
+body.dark {
+  background: linear-gradient(135deg, #0f172a, #1e293b, #111827);
+  color: white;
+}
+
+body.light {
+  background: linear-gradient(135deg, #ffffff, #e2e8f0);
+  color: #111827;
+}
+
+/* ===== MAIN LAYOUT (FIXED CENTERING) ===== */
+.layout {
+  display: flex;
+  min-height: 100vh;
+  gap: 20px;
+}
+
+/* main content centered like SaaS apps */
+.main {
+  flex: 1;
+  padding: 40px;
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.page {
+  margin-top: 20px;
+}
+
+/* ===== GLASS EFFECT ===== */
+.glass {
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 24px;
+}
+
+/* ===== SIDEBAR (BIGGER + PREMIUM) ===== */
+.sidebar {
+  width: 320px;
+  padding: 40px;
+  margin: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+/* ===== LOGO ===== */
+.logo {
+  font-size: 34px;
+  font-weight: bold;
+}
+
+/* ===== MENU ===== */
+.menu {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  margin-top: 40px;
+}
+
+.menu a {
+  text-decoration: none;
+  color: inherit;
+  padding: 16px;
+  border-radius: 16px;
+  transition: 0.3s;
+  font-size: 1.05rem;
+}
+
+.menu a:hover {
+  background: rgba(255, 255, 255, 0.1);
+  transform: translateX(10px);
+}
+
+/* ===== THEME BUTTON ===== */
+.themeButton {
+  padding: 14px;
+  border: none;
+  border-radius: 14px;
+  cursor: pointer;
+  width: 100%;
+  font-size: 18px;
+}
+
+/* ===== NAVBAR ===== */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 22px;
+}
+
+/* search bigger */
+.search {
+  width: 450px;
+  padding: 14px;
+  border: none;
+  border-radius: 14px;
+  outline: none;
+  font-size: 1rem;
+}
+
+.right {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+}
+
+/* ===== AVATAR ===== */
+.avatar {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(90deg, #3b82f6, #9333ea);
+  color: white;
+  font-weight: bold;
+}
+
+/* ===== WELCOME ===== */
+.welcome {
+  padding: 40px;
+  margin-bottom: 30px;
+}
+
+.welcome h1 {
+  font-size: 2.4rem;
+}
+
+/* ===== STATS ===== */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 22px;
+}
+
+/* BIGGER CARDS (IMPORTANT FIX) */
+.card {
+  padding: 40px;
+  min-height: 160px;
+}
+
+/* icon */
+.icon {
+  font-size: 42px;
+  margin-bottom: 12px;
+}
+
+/* ===== CHART ===== */
+.chart {
+  padding: 50px;
+  margin-top: 30px;
+  min-height: 320px;
+}
+
+/* ===== GRID SYSTEM ===== */
+.grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 25px;
+  margin-top: 25px;
+}
+
+/* ===== CARDS ===== */
+.notifyCard,
+.activity,
+.weather,
+.calendar,
+.ai,
+.actions,
+.export,
+.profileWidget,
+.exportTools,
+.widgets,
+.drag,
+.productivity {
+  padding: 35px;
+}
+
+/* ===== LIST ITEMS ===== */
+.notifyItem,
+.feed,
+.aiItem {
+  padding: 14px;
+  margin-top: 12px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+/* ===== CALENDAR ===== */
+.calendarGrid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.calendarGrid div {
+  padding: 15px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.08);
+  text-align: center;
+}
+
+/* ===== WEATHER ===== */
+.weather {
+  text-align: center;
+}
+
+/* ===== BUTTONS ===== */
+.actions button,
+.export button,
+.editButton,
+.settingButton {
+  padding: 14px;
+  border: none;
+  border-radius: 14px;
+  cursor: pointer;
+}
+
+/* ===== PROFILE ===== */
+.profileWidget {
+  margin-top: 20px;
+  text-align: center;
+}
+
+.miniAvatar {
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: auto;
+  font-size: 34px;
+  background: linear-gradient(90deg, #3b82f6, #9333ea);
+}
+
+/* ===== AUTH ===== */
+.authPage {
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.authCard {
+  padding: 45px;
+  width: 420px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+/* ===== INPUT ===== */
+.authCard input {
+  padding: 16px;
+  border: none;
+  border-radius: 14px;
+}
+
+/* ===== TOAST ===== */
+.toast {
+  position: fixed;
+  top: 30px;
+  right: 30px;
+  padding: 16px 26px;
+  border-radius: 16px;
+  background: linear-gradient(90deg, #3b82f6, #9333ea);
+  color: white;
+  z-index: 999;
+}
+
+/* ===== LOADER ===== */
+.loaderPage {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+}
+
+.loader {
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  border: 8px solid #334155;
+  border-top: 8px solid #60a5fa;
+  animation: spin 1s linear infinite;
+}
+
+/* ===== COMMAND PALETTE ===== */
+.cmdOverlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+}
+
+.cmdBox {
+  width: 520px;
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.cmdItem {
+  padding: 12px;
+  border-radius: 10px;
+  cursor: pointer;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+/* ===== ANIMATIONS ===== */
+@keyframes spin {
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 900px) {
+  .layout {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    width: auto;
+  }
+
+  .stats {
+    grid-template-columns: 1fr;
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .search {
+    width: 100%;
+  }
+
+  .navbar {
+    flex-direction: column;
+    gap: 20px;
+  }
 }

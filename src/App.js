@@ -1,25 +1,113 @@
-import logo from './logo.svg';
-import './App.css';
+import {
 
-function App() {
-  return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
-  );
+BrowserRouter,
+Routes,
+Route
+
+}
+
+from
+"react-router-dom";
+
+import Sidebar from "./components/Sidebar";
+
+import Navbar from "./components/Navbar";
+
+import Dashboard from "./pages/Dashboard";
+
+import Users from "./pages/Users";
+
+import Profile from "./pages/Profile";
+
+import Settings from "./pages/Settings";
+
+import Login from "./auth/Login";
+
+import Signup from "./auth/Signup";
+
+import ProtectedRoute from "./auth/ProtectedRoute";
+
+function Layout(){
+
+return(
+
+<div className="layout">
+
+<Sidebar/>
+
+<div className="main">
+
+<Navbar/>
+
+<Routes>
+
+<Route
+path="/"
+element={
+
+<ProtectedRoute>
+
+<Dashboard/>
+
+</ProtectedRoute>
+
+}
+/>
+
+<Route
+path="/users"
+element={<Users/>}
+/>
+
+<Route
+path="/profile"
+element={<Profile/>}
+/>
+
+<Route
+path="/settings"
+element={<Settings/>}
+/>
+
+</Routes>
+
+</div>
+
+</div>
+
+)
+
+}
+
+function App(){
+
+return(
+
+<BrowserRouter>
+
+<Routes>
+
+<Route
+path="/*"
+element={<Layout/>}
+/>
+
+<Route
+path="/login"
+element={<Login/>}
+/>
+
+<Route
+path="/signup"
+element={<Signup/>}
+/>
+
+</Routes>
+
+</BrowserRouter>
+
+)
+
 }
 
 export default App;
